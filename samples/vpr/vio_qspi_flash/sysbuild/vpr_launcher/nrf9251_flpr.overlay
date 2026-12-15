@@ -1,0 +1,56 @@
+/*
+ * Copyright (c) 2026 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+ */
+
+/*
+ * Assign the on-board GD25LE255E flash pins (P5.00-P5.05) to the FLPR VIO.
+ *
+ *     GPIO   -> VIO   Flash
+ *     P5.1   -> 0     SCLK
+ *     P5.0   -> 1     HOLD#/RESET# (IO3)
+ *     P5.2   -> 2     SI (IO0)
+ *     P5.3   -> 3     WP# (IO2)
+ *     P5.4   -> 4     SO (IO1)
+ *     P5.5   -> 5     CS#
+ *
+ * uart120 uses P5.02/P5.03, so the FLPR console is moved to uart132 (P2.05/P2.04,
+ * debugger UART1).
+ */
+&uart120 {
+	status = "disabled";
+};
+
+&uart132 {
+	status = "reserved";
+	interrupt-parent = <&cpuflpr_clic>;
+};
+
+&cpuapp_dma_region {
+	status = "okay";
+};
+
+/* Reduce power consumption by disabling UART for the APP core. */
+&uart133 {
+	status = "disabled";
+};
+
+&pinctrl {
+	vpr_flpr_vio_default: vpr_flpr_vio_default {
+		group1 {
+			psels = <NRF_PSEL(VPR_VIO, 5, 1)>,
+				<NRF_PSEL(VPR_VIO, 5, 0)>,
+				<NRF_PSEL(VPR_VIO, 5, 2)>,
+				<NRF_PSEL(VPR_VIO, 5, 3)>,
+				<NRF_PSEL(VPR_VIO, 5, 4)>,
+				<NRF_PSEL(VPR_VIO, 5, 5)>;
+			nordic,drive-mode = <NRF_DRIVE_E0E1>;
+		};
+	};
+};
+
+&cpuflpr_vpr {
+	pinctrl-0 = <&vpr_flpr_vio_default>;
+	pinctrl-names = "default";
+};

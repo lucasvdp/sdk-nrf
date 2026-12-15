@@ -1,0 +1,29 @@
+/*
+ * Copyright (c) 2026 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+ */
+
+/* uart120 uses flash pins P5.02/P5.03, use uart132 (P2.05/P2.04) as console instead. */
+/ {
+	chosen {
+		zephyr,console = &uart132;
+	};
+};
+
+&uart120 {
+	status = "disabled";
+};
+
+&uart132 {
+	status = "okay";
+	current-speed = <115200>;
+	pinctrl-0 = <&uart132_default>;
+	pinctrl-1 = <&uart132_sleep>;
+	pinctrl-names = "default", "sleep";
+	memory-regions = <&cpuapp_dma_region>;
+};
+
+&cpuapp_dma_region {
+	status = "okay";
+};

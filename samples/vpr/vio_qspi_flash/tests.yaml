@@ -1,0 +1,28 @@
+sample:
+  name: VPR VIO QSPI flash
+  description: Access the on-board QSPI flash from a VPR coprocessor using the VIO shift engine.
+common:
+  tags:
+    - ci_samples_vpr
+    - sysbuild
+  sysbuild: true
+  platform_allow:
+    - nrf9251dk/nrf9251/cpuflpr
+  integration_platforms:
+    - nrf9251dk/nrf9251/cpuflpr
+tests:
+  sample.vpr.vio_qspi_flash.build:
+    build_only: true
+    tags:
+      - ci_build
+
+  sample.vpr.vio_qspi_flash.run:
+    harness: console
+    harness_config:
+      type: multi_line
+      ordered: true
+      regex:
+        - "JEDEC ID: c86019 OK"
+        - "Quad enable: OK"
+        - "Quad write and read at 128 MHz: OK"
+        - "Power: deep power-down"
